@@ -1,4 +1,30 @@
-# L’Oracle — Tarot de Niko 2.0
+# L’Oracle — Tarot de Niko 2.0 · Studio Niko Design
+
+**Symbolic reflection · Cryptographic shuffle · Optional AI and encrypted journal**
+
+[English overview](#english-overview) · [MIT](LICENSE) · [Documentation](DOCUMENTATION.md)
+
+## Architecture technique
+
+```mermaid
+flowchart TD
+ Deck[78-card local deck] --> Shuffle[Fisher-Yates and Web Crypto]
+ Shuffle --> Spread[Draw without replacement]
+ Spread --> Rules[Local symbolic interpretation]
+ Spread --> AI[Optional remote Mistral interpretation]
+ Rules --> Journal[Optional encrypted journal]
+ AI --> Journal
+```
+
+| Source | Fonction constatée |
+| --- | --- |
+| [js/tarot-engine.js](js/tarot-engine.js) | Fisher–Yates avec tirage entier par rejet pour éviter le biais modulo ; sélection sans remise |
+| [js/tarot-engine.js](js/tarot-engine.js) | Comptage des familles, répétitions, relations entre arcanes ; interprétation déterministe |
+| [js/card-art.js](js/card-art.js) | Illustrations SVG locales |
+| [js/vault.js](js/vault.js) | AES-256-GCM, PBKDF2-SHA256 à 250 000 itérations, phrase secrète |
+| [js/mistral-key.js](js/mistral-key.js) | Chiffrement facultatif de clé API avec CryptoKey non exportable |
+
+L'aléa du tirage ne donne aucun pouvoir de prédiction. Les lectures sont des propositions symboliques et créatives, non des faits sur une personne ou son avenir. Ne pas les utiliser pour des décisions médicales, financières ou juridiques.
 
 ![Bannière historique](banner.svg)
 
@@ -17,7 +43,7 @@
 
 ## Démo et développement
 
-La version publiée se trouve sur [GitHub Pages](https://nikoju1977.github.io/tarot-de-niko/). Une Pull Request V2 peut être consultée avant fusion dans le dépôt.
+L'adresse de démonstration annoncée (non recontrôlée ici) se trouve sur [GitHub Pages](https://nikoju1977.github.io/tarot-de-niko/).
 
 Lancer un serveur statique local :
 
@@ -62,3 +88,12 @@ La qualité de la dictée dépend du navigateur. Les appels IA nécessitent rés
 ## Licence
 
 [MIT](LICENSE) © 2026 Nicolas Julienne — Studio Niko Design.
+
+
+## Qualification proposée
+
+Vérifier sur tirages fictifs l'absence de doublons, les tailles de tirage, les limites de l'aléa, les relations locales, les erreurs de streaming, le verrouillage et la restauration chiffrée. Le chiffrement ne protège pas d'un script malveillant dans une session active. Aucun test, appel Mistral, audit cryptographique ou déploiement exécuté pour cette révision.
+
+## English overview
+
+A symbolic tarot reflection app with a 78-card local deck, unbiased bounded random integers for Fisher–Yates shuffling, rule-based readings, optional Mistral streaming and an encrypted opt-in journal. These features are not evidence of divination or prediction. Browser and server configurations require separate qualification. No new runtime or security tests were performed.
