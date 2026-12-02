@@ -170,3 +170,8 @@ h1 em,h2 em{color:var(--gold-soft);font-weight:400}
 .api-settings{max-width:470px}
 .api-settings .field input{font-family:var(--sans);font-size:13px}
 @media(max-width:760px){.api-settings{max-width:100%}.api-key-actions .outline-button{width:100%}}
+
+/* Studio Niko Cinematic System v2 — native CSS */
+:root{--sn-bg:#07131c;--sn-panel:#10232e;--sn-line:#345261;--sn-text:#f2f7f7;--sn-muted:#adbec7;--sn-accent:#80e4d9;--sn-gold:#e9bf7b;--sn-radius:16px}
+:root{--bg:var(--sn-bg);--surface:var(--sn-panel);--surface2:#173543;--gold:var(--sn-gold);--gold-soft:#f3d9ae;--ink:var(--sn-text);--muted:var(--sn-muted);--line:#e9bf7b38}.grain{display:none}.brand-mark{color:var(--sn-gold)}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline-color:var(--sn-gold)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}button:focus-visible{transition:none}}
